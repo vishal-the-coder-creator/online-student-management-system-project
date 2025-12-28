@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students - OSMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ONLINE STUDENT MANAGEMENT SYSTEM</h1>
+      <div class="nav-container">
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="mainNav">
+          <a href="dashboard.php">Dashboard</a>
+          <a href="students.html">Students</a>
+          <a href="teachers.html">Teachers</a>
+          <a href="users.html">Manage Users</a>
+          <a href="index.php">Logout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Manage Students</h2>
+
+    <div class="action-buttons">
+      <button id="addStudentBtn" class="btn-primary">Add New Student</button>
+      <button id="exportBtn" class="btn-secondary">Export Data</button>
+    </div>
+
+    <div class="search-filter">
+      <input type="text" id="searchInput" placeholder="Search students..." />
+      <select id="classFilter">
+        <option value="">All Classes</option>
+        <option value="10">Class 10</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentsTableBody">
+          <!-- Student data will be populated here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="studentModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3 id="modalTitle">Add Student</h3>
+        <form id="studentForm">
+          <input type="hidden" id="studentId" />
+          <div class="form-group">
+            <label for="rollNo">Roll Number:</label>
+            <input type="text" id="rollNo" required />
+          </div>
+          <div class="form-group">
+            <label for="studentName">Full Name:</label>
+            <input type="text" id="studentName" required />
+          </div>
+          <div class="form-group">
+            <label for="studentClass">Class:</label>
+            <select id="studentClass" required>
+              <option value="">Select Class</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" required />
+          </div>
+          <div class="form-group">
+            <label for="address">Address:</label>
+            <textarea id="address" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" />
+          </div>
+          <button type="submit" class="btn-primary">Save Student</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">© 2025 OSMS Project</div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+
+      navToggle.addEventListener('click', function() {
+        navToggle.classList.toggle('active');
+        mainNav.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = mainNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!navToggle.contains(event.target) && !mainNav.contains(event.target)) {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+  </script>
+  <script src="students.js"></script>
+</body>
+</html>

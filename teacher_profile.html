@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Profile - OSMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ONLINE STUDENT MANAGEMENT SYSTEM</h1>
+      <div class="nav-container">
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="mainNav">
+          <a href="teacher_dashboard.php">Dashboard</a>
+          <a href="my_classes.html">My Classes</a>
+          <a href="attendance.html">Mark Attendance</a>
+          <a href="grades.html">Enter Grades</a>
+          <a href="teacher_profile.html">My Profile</a>
+          <a href="logout.php">Logout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>My Profile</h2>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <div class="avatar-placeholder">👨‍🏫</div>
+        </div>
+        <div class="profile-info">
+          <h3 id="teacherName">John Smith</h3>
+          <p id="teacherId">Teacher ID: T001</p>
+          <p id="department">Department: Mathematics</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-section">
+          <h4>Personal Information</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Full Name:</label>
+              <span id="fullName">John Smith</span>
+            </div>
+            <div class="detail-item">
+              <label>Email:</label>
+              <span id="email">john.smith@university.edu</span>
+            </div>
+            <div class="detail-item">
+              <label>Phone:</label>
+              <span id="phone">+1 (555) 123-4567</span>
+            </div>
+            <div class="detail-item">
+              <label>Department:</label>
+              <span id="dept">Mathematics</span>
+            </div>
+            <div class="detail-item">
+              <label>Qualification:</label>
+              <span id="qualification">M.Sc. Mathematics, Ph.D.</span>
+            </div>
+            <div class="detail-item">
+              <label>Experience:</label>
+              <span id="experience">10 years</span>
+            </div>
+            <div class="detail-item">
+              <label>Joining Date:</label>
+              <span id="joiningDate">January 15, 2015</span>
+            </div>
+            <div class="detail-item">
+              <label>Status:</label>
+              <span id="status" class="status active">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Teaching Statistics</h4>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="totalClasses">0</div>
+              <div class="stat-label">Total Classes</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="totalStudents">0</div>
+              <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="subjectsTaught">0</div>
+              <div class="stat-label">Subjects Taught</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">© 2025 OSMS Project</div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.getElementById('navToggle').addEventListener('click', function() {
+      const nav = document.getElementById('mainNav');
+      nav.classList.toggle('active');
+      this.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const nav = document.getElementById('mainNav');
+      const toggle = document.getElementById('navToggle');
+
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        nav.classList.remove('active');
+        toggle.classList.remove('active');
+      }
+    });
+
+    // Load teacher profile data
+    async function loadTeacherProfile() {
+      try {
+        const response = await fetch('get_teacher_profile.php');
+        const data = await response.json();
+
+        if (data.success) {
+          updateProfileDisplay(data.teacher);
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+
+    function updateProfileDisplay(teacher) {
+      document.getElementById('teacherName').textContent = `${teacher.first_name} ${teacher.last_name}`;
+      document.getElementById('teacherId').textContent = `Teacher ID: ${teacher.teacher_id}`;
+      document.getElementById('department').textContent = `Department: ${teacher.department || 'N/A'}`;
+
+      document.getElementById('fullName').textContent = `${teacher.first_name} ${teacher.last_name}`;
+      document.getElementById('email').textContent = teacher.email;
+      document.getElementById('phone').textContent = teacher.phone || 'Not provided';
+      document.getElementById('dept').textContent = teacher.department || 'N/A';
+      document.getElementById('qualification').textContent = teacher.qualification || 'Not specified';
+      document.getElementById('experience').textContent = teacher.experience ? `${teacher.experience} years` : 'Not specified';
+      document.getElementById('joiningDate').textContent = teacher.joining_date ? new Date(teacher.joining_date).toLocaleDateString() : 'Not specified';
+      document.getElementById('status').textContent = teacher.status || 'Active';
+
+      // Update statistics
+      document.getElementById('totalClasses').textContent = teacher.stats.total_classes || 0;
+      document.getElementById('totalStudents').textContent = teacher.stats.total_students || 0;
+      document.getElementById('subjectsTaught').textContent = teacher.stats.subjects_taught || 0;
+    }
+
+    // Load profile when page loads
+    document.addEventListener('DOMContentLoaded', loadTeacherProfile);
+  </script>
+
+  <style>
+    .profile-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+      margin-right: 2rem;
+    }
+
+    .avatar-placeholder {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .profile-info h3 {
+      margin: 0 0 0.5rem 0;
+      color: #2c3e50;
+      font-size: 1.5rem;
+    }
+
+    .profile-info p {
+      margin: 0.25rem 0;
+      color: #666;
+    }
+
+    .profile-details {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .detail-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .detail-section h4 {
+      margin: 0 0 1.5rem 0;
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 0.5rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+    }
+
+    .detail-item label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .detail-item span {
+      color: #333;
+    }
+
+    .status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: #27ae60;
+      color: white;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #3498db;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-avatar {
+        margin-right: 0;
+        margin-bottom: 1rem;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</body>
+</html>

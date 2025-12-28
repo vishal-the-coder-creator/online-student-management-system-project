@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Management - OSMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ONLINE STUDENT MANAGEMENT SYSTEM</h1>
+      <div class="nav-container">
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="mainNav">
+          <a href="teacher_dashboard.php">Dashboard</a>
+          <a href="my_classes.html">My Classes</a>
+          <a href="attendance.html">Mark Attendance</a>
+          <a href="grades.html">Enter Grades</a>
+          <a href="teacher_profile.html">My Profile</a>
+          <a href="logout.php">Logout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Attendance Management</h2>
+
+    <div class="attendance-controls">
+      <div class="form-group">
+        <label for="classSelect">Select Class:</label>
+        <select id="classSelect">
+          <option value="">Choose Class</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="dateSelect">Date:</label>
+        <input type="date" id="dateSelect" value="<?php echo date('Y-m-d'); ?>" />
+      </div>
+      <button id="loadStudentsBtn" class="btn-primary">Load Students</button>
+    </div>
+
+    <div id="attendanceSection" class="attendance-section" style="display: none;">
+      <h3>Mark Attendance for <span id="selectedClass"></span> - <span id="selectedDate"></span></h3>
+
+      <div class="attendance-actions">
+        <button id="markAllPresentBtn" class="btn-success">Mark All Present</button>
+        <button id="markAllAbsentBtn" class="btn-danger">Mark All Absent</button>
+        <button id="saveAttendanceBtn" class="btn-primary">Save Attendance</button>
+      </div>
+
+      <div class="table-container">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <!-- Attendance data will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="attendance-history">
+      <h3>Recent Attendance Records</h3>
+      <div class="table-container">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Class</th>
+              <th>Total Students</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Attendance %</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <!-- History data will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">© 2025 OSMS Project</div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+
+      navToggle.addEventListener('click', function() {
+        navToggle.classList.toggle('active');
+        mainNav.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = mainNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!navToggle.contains(event.target) && !mainNav.contains(event.target)) {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+  </script>
+  <script src="attendance.js"></script>
+</body>
+</html>

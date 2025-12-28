@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Management - OSMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ONLINE STUDENT MANAGEMENT SYSTEM</h1>
+      <div class="nav-container">
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="mainNav">
+          <a href="teacher_dashboard.php">Dashboard</a>
+          <a href="my_classes.html">My Classes</a>
+          <a href="attendance.html">Mark Attendance</a>
+          <a href="grades.html">Enter Grades</a>
+          <a href="teacher_profile.html">My Profile</a>
+          <a href="logout.php">Logout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Grade Management</h2>
+
+    <div class="grade-controls">
+      <div class="form-group">
+        <label for="classSelect">Select Class:</label>
+        <select id="classSelect">
+          <option value="">Choose Class</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="subjectSelect">Select Subject:</label>
+        <select id="subjectSelect">
+          <option value="">Choose Subject</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="English">English</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Geography">Geography</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="examTypeSelect">Exam Type:</label>
+        <select id="examTypeSelect">
+          <option value="">Choose Exam Type</option>
+          <option value="midterm">Midterm Exam</option>
+          <option value="final">Final Exam</option>
+          <option value="quiz">Quiz</option>
+          <option value="assignment">Assignment</option>
+        </select>
+      </div>
+      <button id="loadStudentsBtn" class="btn-primary">Load Students</button>
+    </div>
+
+    <div id="gradesSection" class="grades-section" style="display: none;">
+      <h3>Enter Grades for <span id="selectedClass"></span> - <span id="selectedSubject"></span> (<span id="selectedExamType"></span>)</h3>
+
+      <div class="grade-actions">
+        <button id="saveGradesBtn" class="btn-primary">Save Grades</button>
+        <button id="exportGradesBtn" class="btn-secondary">Export Grades</button>
+      </div>
+
+      <div class="table-container">
+        <table id="gradesTable">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Grade</th>
+              <th>Marks Obtained</th>
+              <th>Total Marks</th>
+              <th>Percentage</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="gradesTableBody">
+            <!-- Grades data will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grade-reports">
+      <h3>Grade Reports</h3>
+      <div class="report-filters">
+        <select id="reportClassFilter">
+          <option value="">All Classes</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+        <select id="reportSubjectFilter">
+          <option value="">All Subjects</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="English">English</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Geography">Geography</option>
+        </select>
+        <button id="generateReportBtn" class="btn-primary">Generate Report</button>
+      </div>
+
+      <div id="reportSection" class="report-section" style="display: none;">
+        <div class="table-container">
+          <table id="reportTable">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Exam Type</th>
+                <th>Grade</th>
+                <th>Percentage</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <!-- Report data will be populated here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">© 2025 OSMS Project</div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+
+      navToggle.addEventListener('click', function() {
+        navToggle.classList.toggle('active');
+        mainNav.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = mainNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!navToggle.contains(event.target) && !mainNav.contains(event.target)) {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+  </script>
+  <script src="grades.js"></script>
+</body>
+</html>

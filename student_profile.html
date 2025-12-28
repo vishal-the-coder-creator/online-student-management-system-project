@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile - OSMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ONLINE STUDENT MANAGEMENT SYSTEM</h1>
+      <div class="nav-container">
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="mainNav">
+          <a href="student_dashboard.php">Dashboard</a>
+          <a href="student_profile.html">My Profile</a>
+          <a href="student_grades.html">My Grades</a>
+          <a href="student_attendance.html">My Attendance</a>
+          <a href="my_classes.html">My Classes</a>
+          <a href="logout.php">Logout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>My Profile</h2>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <div class="avatar-placeholder">👤</div>
+        </div>
+        <div class="profile-info">
+          <h3 id="studentName">John Doe</h3>
+          <p id="studentRollNo">Roll No: 2024001</p>
+          <p id="studentClass">Class: 10</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-section">
+          <h4>Personal Information</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Full Name:</label>
+              <span id="fullName">John Doe</span>
+            </div>
+            <div class="detail-item">
+              <label>Date of Birth:</label>
+              <span id="dob">2008-05-15</span>
+            </div>
+            <div class="detail-item">
+              <label>Gender:</label>
+              <span id="gender">Male</span>
+            </div>
+            <div class="detail-item">
+              <label>Blood Group:</label>
+              <span id="bloodGroup">O+</span>
+            </div>
+            <div class="detail-item">
+              <label>Email:</label>
+              <span id="email">john.doe@example.com</span>
+            </div>
+            <div class="detail-item">
+              <label>Phone:</label>
+              <span id="phone">123-456-7890</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Address Information</h4>
+          <div class="detail-grid">
+            <div class="detail-item full-width">
+              <label>Address:</label>
+              <span id="address">123 Main Street, City, State, ZIP Code</span>
+            </div>
+            <div class="detail-item">
+              <label>City:</label>
+              <span id="city">New York</span>
+            </div>
+            <div class="detail-item">
+              <label>State:</label>
+              <span id="state">NY</span>
+            </div>
+            <div class="detail-item">
+              <label>ZIP Code:</label>
+              <span id="zipCode">10001</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Academic Information</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Current Class:</label>
+              <span id="currentClass">10</span>
+            </div>
+            <div class="detail-item">
+              <label>Admission Date:</label>
+              <span id="admissionDate">2023-06-01</span>
+            </div>
+            <div class="detail-item">
+              <label>Academic Year:</label>
+              <span id="academicYear">2024-2025</span>
+            </div>
+            <div class="detail-item">
+              <label>Status:</label>
+              <span id="status" class="status-active">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Parent/Guardian Information</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Father's Name:</label>
+              <span id="fatherName">Robert Doe</span>
+            </div>
+            <div class="detail-item">
+              <label>Mother's Name:</label>
+              <span id="motherName">Jane Doe</span>
+            </div>
+            <div class="detail-item">
+              <label>Parent Phone:</label>
+              <span id="parentPhone">098-765-4321</span>
+            </div>
+            <div class="detail-item">
+              <label>Parent Email:</label>
+              <span id="parentEmail">robert.doe@example.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">© 2025 OSMS Project</div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+
+      navToggle.addEventListener('click', function() {
+        navToggle.classList.toggle('active');
+        mainNav.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = mainNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!navToggle.contains(event.target) && !mainNav.contains(event.target)) {
+          navToggle.classList.remove('active');
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+  </script>
+  <script src="student_profile.js"></script>
+</body>
+</html>
